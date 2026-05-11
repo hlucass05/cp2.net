@@ -1,0 +1,72 @@
+@startuml ProjetoBanco
+
+abstract class Cliente {
+  +Id : int
+  +Nome : string
+  +Email : string
+  +AgenciaId : int
+}
+
+class PessoaFisica {
+  +Cpf : string
+  +DataNascimento : DateTime
+}
+
+class PessoaJuridica {
+  +Cnpj : string
+  +RazaoSocial : string
+}
+
+class Agencia {
+  +Id : int
+  +Codigo : string
+  +Nome : string
+  +Endereco : string
+}
+
+abstract class Produto {
+}
+
+class Emprestimo {
+  +ValorSolicitado : decimal
+  +PrazoMeses : int
+  +RendaMensal : decimal
+}
+
+class MaquinaDeCartao {
+}
+
+class ReceberSalario {
+}
+
+class Contratacao {
+  +Id : int
+  +ClienteId : int
+  +ValorSolicitado : decimal
+  +PrazoMeses : int
+  +RendaMensal : decimal
+  +Status : StatusContratacao
+  +ScoreCalculado : decimal
+  +TaxaJurosAplicada : decimal
+  +MotivoRecusa : string
+  +DataSolicitacao : DateTime
+  +DataProcessamento : DateTime
+}
+
+enum StatusContratacao {
+  PENDENTE
+  APROVADA
+  RECUSADA
+}
+
+Cliente <|-- PessoaFisica
+Cliente <|-- PessoaJuridica
+Produto <|-- Emprestimo
+Produto <|-- MaquinaDeCartao
+Produto <|-- ReceberSalario
+
+Agencia "1" -- "0..*" Cliente : possui >
+Cliente "1" -- "0..*" Contratacao : solicita >
+Contratacao "0..*" -- "1" Produto : refere >
+
+@enduml
